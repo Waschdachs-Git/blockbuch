@@ -26,8 +26,8 @@ Git im Notizen-Ordner macht jede Änderung rückgängig-bar.
 
 ```
 ~/Schule/
-  CLAUDE.md
-  LF01-.../ … LF12-.../
+  Claude/CLAUDE.md
+  LF1/ … LF5/        (Unterordner eine Ebene, z. B. LF5/Unicode/)
     2026-10-06-SQL-Joins.md
     assets/
       join-animation.html
@@ -75,24 +75,27 @@ SELECT * FROM kunde k INNER JOIN auftrag a ON k.id = a.kunde_id;
 
 ## Zwischenschritt – Claude-Zusammenarbeit ✅
 
-- `~/Schule/CLAUDE.md`: Regeln für Claude – Mitschrift bleibt unangetastet, Ergänzungen nur in
-  `> [!claude]`-Kästen, nur einfügen (nie ganze Datei neu schreiben)
+- `~/Schule/Claude/CLAUDE.md`: Regeln für Claude – Mitschrift bleibt unangetastet, nur einfügen (nie
+  ganze Datei neu schreiben); Ergänzungen im Stil der Notiz, `> [!claude]`-Kasten nur auf Wunsch
 - Befehle für Claude Code in `~/Schule/.claude/commands/`: `/aufbereiten`, `/karten`, `/luecken`,
   `/woche`, `/korrigieren` (Vorlagen in `src-tauri/vorlagen/`, Updates nur wenn unverändert)
 - Kästen `[!claude]`, `[!merke]`, `[!karten]`, `[!tipp]`, `[!achtung]`; Schnellmarker ⌘⇧U ❓ / ⌘⇧L 🙋
 
 ## Phase 2 – Lernen
 
-- Karteikarten mit Spaced Repetition (FSRS) – Karten stehen als `> [!karten]` direkt in der Notiz
-  (`Frage :: Antwort`), Lernstand getrennt; Anki-Export fürs Handy
+Fertig ✅: Karteikarten mit verteiltem Wiederholen (SM-2, Übersicht mit Gruppen, frei üben), LK-Planer mit
+Probe-LK (`/lk`), Export als PDF (Notiz oder ganzer Ordner), Wochenrückblick fürs Berichtsheft (`/woche`),
+Prüfungsaufgaben bewerten im IHK-Format (`/korrigieren`).
+
+Noch offen:
+
+- Anki-Export bzw. Karteikarten fürs Handy
 - Vorschlag: Prüfungsaufgaben im IHK-Format (Operator, Punkte, Erwartungshorizont, `/korrigieren`)
 - Vorschlag: „Aus dem Kopf erklären“ (Feynman), Rechentrainer AP1 (Subnetting, Zahlensysteme …),
   ausführbare SQL-Blöcke, Diagramme als Text, Lernziel-Landkarte pro Lernfeld
-- Quiz aus Notizen
-- **LK-Planer**: LK eintragen → Claude findet Lücken → Tagesplan bis zur LK → passt sich an Quiz-Ergebnisse an → Probe-LK
+- Quiz aus Notizen; LK-Plan passt sich an Quiz-Ergebnisse an
 - Untis-Anbindung für LK-Termine (WebUntis-API; Plan B: Screenshot → Claude)
-- Berichtsheft: Wochentext zum Kopieren nach Ausbildungsheft.de
-- Export PDF/DOCX (Animationen als Standbild/GIF)
+- Export DOCX (Animationen als Standbild/GIF)
 
 ## Phase 3 – Komfort
 

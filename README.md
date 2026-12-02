@@ -4,11 +4,12 @@ Notiz- und Lern-App für den **Blockunterricht an der Berufsschule**, gebaut wä
 Fachinformatiker für Anwendungsentwicklung.
 
 Mitschreiben per Tastatur wie in Word, Ordner pro Lernfeld und Fach wie in Apple Notizen, PDFs und
-animierte Grafiken direkt in der Notiz. **Claude** kann alle Notizen lesen und ergänzen, damit sich aus
-der Mitschrift später gut lernen lässt.
+animierte Grafiken direkt in der Notiz. Dazu Karteikarten, ein Lernplan bis zur nächsten
+Leistungskontrolle und Hilfen bei Lese-Rechtschreib-Schwäche. **Claude** kann alle Notizen lesen und
+ergänzen, damit sich aus der Mitschrift später gut lernen lässt.
 
-> Status: Phase 1 (Version 0.1) ist fertig und läuft im Alltag. Karteikarten, LK-Planer und Export
-> folgen, siehe [PLAN.md](PLAN.md).
+> Status: Mitschreiben (Phase 1) und Lernen (Karteikarten, LK-Planer, Export) sind fertig und laufen im
+> Alltag. Ideen für danach stehen in [PLAN.md](PLAN.md).
 
 ## Idee: Das Dateisystem ist die Schnittstelle
 
@@ -19,6 +20,7 @@ eigenes Dateiformat.
 ~/Schule/
   LF1/ … LF5/                       ← Lernfelder (Namen genau so, wie du sie anlegst)
     2026-10-08-Netzwerktopologien.md
+    Unicode/                        ← Unterordner (eine Ebene), mit eigenen Notizen und assets/
     assets/
       netzwerk.html                 ← animierte Grafik
       Arbeitsblatt.pdf
@@ -28,6 +30,7 @@ eigenes Dateiformat.
     CLAUDE.md                       ← Regeln für Claude
     ueber-mich.md                   ← dein Profil (wird nie überschrieben)
   .claude/commands/                 ← Befehle wie /aufbereiten, /karten
+  .blockbuch/                       ← Lernstand der Karteikarten, eingetragene LKs (JSON)
   .git/                             ← automatische Sicherungen
 ```
 
@@ -57,7 +60,8 @@ arbeiten. Blockbuch zeigt Änderungen von außen sofort an.
 
 **Dateien**
 - Bilder, Screenshots und iPhone-Fotos (HEIC wird automatisch umgewandelt) per Drag & Drop oder ⌘V
-- PDFs direkt in der Notiz (pdf.js). Der Text wird im Hintergrund für Claude als `.txt` abgelegt
+- PDFs direkt in der Notiz (pdf.js): immer eine ganze Seite sichtbar, blättern mit ‹ › oder alle Seiten
+  untereinander. Der Text wird im Hintergrund für Claude als `.txt` abgelegt
 - Animierte HTML-Grafiken als lebendige Blöcke, z. B. Artefakte aus claude.ai
 
 **Sicher und robust**
@@ -76,8 +80,8 @@ arbeiten. Blockbuch zeigt Änderungen von außen sofort an.
   Karteikarten, Wiederholung); `/lk` lässt Claude eine Probe-LK mit eingeklappten Lösungen schreiben
 
 **Ordnen und Exportieren**
-- Unterordner in Lernfeldern und Fächern (z. B. `LF5/Unicode`), Notizen per Rechtsklick verschieben –
-  Bilder und PDFs wandern mit
+- Unterordner in Lernfeldern und Fächern (z. B. `LF5/Unicode`), Notizen per Drag & Drop auf einen
+  Ordner oder per Rechtsklick verschieben – Bilder und PDFs wandern mit
 - Drucken oder als PDF sichern (⌘P), ein ganzer Ordner als ein Dokument mit Deckblatt (Lernskript);
   PDF-Arbeitsblätter werden als Seiten mitgedruckt, Kästen aufgeklappt
 
@@ -94,7 +98,7 @@ arbeiten. Blockbuch zeigt Änderungen von außen sofort an.
 | ⌘K | Suchen |
 | ⌘S | Jetzt sichern |
 | ⌘P | Drucken / als PDF sichern |
-| ⇧⌘K | Karteikarten lernen (Leertaste: Antwort, 1–4: bewerten) |
+| ⇧⌘K | Karteikarten: Übersicht, ↩ Lernen · F Frei üben · S Schwierige (Leertaste: Antwort, 1–4: bewerten) |
 | ⇧⌘P | LK-Planer |
 | ⇧⌘H | Versionen der Notiz |
 | ⌥⌘S | Ordner-Leiste ein/aus |
@@ -105,11 +109,27 @@ arbeiten. Blockbuch zeigt Änderungen von außen sofort an.
 | ⌥⌘↩ | Kasten ein- und ausklappen |
 | ⌥⌘↓ / ⌥⌘→ | In Tabellen: Zeile darunter / Spalte rechts einfügen (↑ / ← davor) |
 | ⌘ß | Hilfe mit allen Kürzeln, Kästen und Claude-Befehlen (die Taste mit dem „?“) |
-| Rechtsklick | Notiz umbenennen oder löschen, Ordner in den Papierkorb |
+| Rechtsklick | Notiz: umbenennen, verschieben, drucken, löschen · Ordner: Unterordner, LK eintragen, Karten lernen, als PDF, löschen |
 | ⌘+ / ⌘− / ⌘0 | Ansicht vergrößern / verkleinern / zurücksetzen |
 | ← → ↑ ↓ | Zwischen Ordnern, Notizen und Editor wechseln |
 
-## Claude-Befehle
+## Claude
+
+### So arbeitet Claude in den Notizen
+
+Die Regeln stehen in `~/Schule/Claude/CLAUDE.md` (legt Blockbuch an und hält sie aktuell, solange du
+sie nicht selbst änderst):
+
+- **Deine Mitschrift bleibt, wie sie ist.** Claude fügt nur neue Zeilen ein und schreibt nie eine Notiz
+  komplett neu. Was schon dasteht, ändert es nicht, auch nicht die Rechtschreibung (außer mit
+  `/rechtschreibung`).
+- **Ergänzungen im Stil der Notiz:** Claude schreibt so wie du, zum Beispiel als Unterpunkt unter einem
+  ❓. Den orangen `[!claude]`-Kasten gibt es nur, wenn du darum bittest.
+- Karteikarten hängt Claude an den `[!karten]`-Kasten an, vorhandene Karten bleiben unverändert (der
+  Lernstand hängt an der Frage).
+- Den Lernstand und die eingetragenen LKs in `.blockbuch/` liest Claude nur, zum Beispiel für `/lk`.
+
+### Befehle
 
 In `~/Schule` legt Blockbuch Vorlagen für Claude an:
 
