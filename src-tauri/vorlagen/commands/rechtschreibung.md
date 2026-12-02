@@ -35,7 +35,10 @@ Tippt der Nutzer die Notiz gerade in der App, frag nach, bevor du sie änderst.
 - Fachbegriffe in ihrer üblichen Schreibweise (`Primary Key`, `SELECT`, `IPv4`, `JavaScript`)
 - Alles in `Code` und Codeblöcken, ```` ```grafik ````- und ```` ```pdf ````-Blöcke, Frontmatter, Link- und
   Bildpfade, Dateinamen, Zahlen, Formeln, Emojis und Marker (❓ 🙋 ✅)
-- Claude-Kästen (`[!claude]`) und den Dateinamen der Notiz
+- Claude-Kästen (`[!claude]`) und den Dateinamen der Notiz (Ergänzungen von Claude ohne Kasten darfst
+  du mitkorrigieren; Kästen des Nutzers wie `[!merke]` korrigierst du wie normalen Text)
+- Karteikarten im `[!karten]`-Kasten – sonst geht der Lernstand der Karte verloren. Fehler dort nur im
+  Chat nennen.
 - Inhaltliche Fehler: nicht hier korrigieren, sondern am Ende im Chat erwähnen (→ `/aufbereiten`)
 
 **Unsicher**, ob ein Wort ein Fehler ist (Fachwort, Eigenname, Abkürzung des Lehrers)? Dann **nicht**

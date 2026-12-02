@@ -10,7 +10,7 @@ Schreibe eine Probe-LK. Ziel: $ARGUMENTS
    `ab` (Stoff ab diesem Datum; fehlt = alles). Nimm die im Argument genannte LK, sonst die nächste
    ab heute. Gibt es keine: frag kurz nach Lernfeld und Thema.
 2. Lies den Stoff: alle Notizen in diesem Ordner **und seinen Unterordnern**, deren `datum` zwischen
-   `ab` und dem LK-Datum liegt – mit Claude-Kästen, Karteikarten und den PDF-Texten (`assets/*.txt`).
+   `ab` und dem LK-Datum liegt – mit allen Ergänzungen, Karteikarten und den PDF-Texten (`assets/*.txt`).
    Schau in `Claude/ueber-mich.md` (Lernstand) und in `.blockbuch/lernstand.json` (Feld `frage` bei
    Karten mit vielen `fehler`n), was noch nicht sitzt – dazu gezielt Aufgaben stellen.
 3. Lege eine **neue** Notiz im LK-Ordner an – nach den Regeln unter „Notiz-Format“ in `Claude/CLAUDE.md`:

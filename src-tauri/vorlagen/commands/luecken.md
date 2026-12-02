@@ -16,4 +16,4 @@ Finde Lücken zu: $ARGUMENTS
 4. Aktualisiere kurz den Abschnitt „Lernstand“ in `Claude/ueber-mich.md` (Datum, Lernfeld, was sitzt,
    was fehlt – max. 3 Zeilen).
 5. Frage am Ende, ob du für die wichtigsten Lücken ein Lernskript als neue Notiz anlegen sollst
-   (Format für neue Notizen: siehe `Claude/CLAUDE.md`).
+   (Format für neue Notizen: siehe `Claude/CLAUDE.md`; im Stil seiner Notizen, ohne Kasten).

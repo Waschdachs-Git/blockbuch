@@ -1,7 +1,7 @@
 // Kästen ("Callouts") und Schnellmarker.
 //
 // Kästen sind normale Zitate, deren erste Zeile mit einer Kennung beginnt – wie in Obsidian/GitHub:
-//   > [!claude]   Ergänzung von Claude (Claude schreibt nur hier, nie in deine Mitschrift)
+//   > [!claude]   Kasten von Claude (nur auf Wunsch – sonst schreibt Claude wie du, ohne Kasten)
 //   > [!merke]    Merksatz
 //   > [!karten]   Karteikarten, eine pro Zeile: Frage :: Antwort
 // In der Datei bleibt es lesbares Markdown; der Editor färbt die Kästen nur ein.

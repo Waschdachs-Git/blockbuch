@@ -134,7 +134,7 @@ export function Hilfe({ onSchliessen }: { onSchliessen: () => void }) {
                   "> [!karten]",
                   "Karteikarten, eine pro Zeile: Frage :: Antwort",
                 ],
-                ["> [!claude]", "Ergänzung von Claude"],
+                ["> [!claude]", "Kasten von Claude (nur wenn du darum bittest)"],
               ]}
             />
             <p>
@@ -244,8 +244,9 @@ export function Hilfe({ onSchliessen }: { onSchliessen: () => void }) {
               Öffne in der Claude-App den Code-Tab mit dem Ordner{" "}
               <code>~/Schule</code> (oder dein Projekt) und tippe einen Befehl.
               Was Claude in deine Notizen schreibt, erscheint sofort in
-              Blockbuch – in orangen Kästen, deine eigene Mitschrift ändert
-              Claude nicht.
+              Blockbuch. Claude schreibt im Stil deiner Notiz, ohne Kasten, und
+              ändert deine eigene Mitschrift nicht. Willst du es im orangen
+              Claude-Kasten haben, sag es einfach dazu („… in einen Kasten“).
             </p>
             <Tabelle zeilen={CLAUDE} />
           </section>

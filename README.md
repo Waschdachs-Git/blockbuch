@@ -42,7 +42,8 @@ arbeiten. Blockbuch zeigt Änderungen von außen sofort an.
   Code-Blöcken mit Syntax-Hervorhebung
 - `/`-Menü zum Einfügen von Blöcken und Formatieren, alles auch ohne Maus bedienbar
 - Eingebaute Hilfe (⌘ß, Menü „Hilfe“ oder „?“ in der Ordner-Leiste)
-- Kästen: `[!merke]`, `[!tipp]`, `[!achtung]`, `[!karten]` und `[!claude]` für Ergänzungen von Claude –
+- Kästen: `[!merke]`, `[!tipp]`, `[!achtung]`, `[!karten]` und `[!claude]` (Claude-Kasten, nur auf Wunsch –
+  sonst ergänzt Claude im Stil der Notiz) –
   per Klick aufs Etikett (oder ⌥⌘↩) ein- und ausklappbar, `> [!claude]-` startet eingeklappt
 - Schnellmarker im Unterricht: ⇧⌘U ❓ (nicht verstanden) und ⇧⌘L 🙋 (später nachfragen)
 - Markdown aus claude.ai einfügen: wird formatiert übernommen
