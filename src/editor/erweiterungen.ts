@@ -11,6 +11,7 @@ import { KeineGeerbteFormatierung, SicheresFett, SicheresKursiv } from "./format
 import { Wortvorschlag } from "./wortvorschlag";
 import { KopfzelleMitFarbe, TabelleMitBreiten, ZelleMitFarbe } from "./tabelle";
 import { BildMitAssets, Dateiablage } from "./dateiablage";
+import { TabBleibtImEditor } from "./tabBleibt";
 
 export function editorErweiterungen(): Extensions {
   return [
@@ -36,5 +37,6 @@ export function editorErweiterungen(): Extensions {
     Markdown.configure({ indentation: { style: "space", size: 2 } }),
     Kaesten,
     Wortvorschlag,
+    TabBleibtImEditor,
   ];
 }

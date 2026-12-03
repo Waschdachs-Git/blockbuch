@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 /** Tab bleibt im Dialog (sonst landet man in der Notizliste dahinter und z. B. ⌘⌫ löscht dort) */
 export function fokusFangen(e: React.KeyboardEvent, behaelter: HTMLElement | null) {
   if (e.key !== "Tab" || !behaelter) return;
-  const ziele = [...behaelter.querySelectorAll<HTMLElement>("button:not(:disabled), [href], input, [tabindex]:not([tabindex='-1'])")];
+  const ziele = [...behaelter.querySelectorAll<HTMLElement>("button:not(:disabled), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")];
   if (ziele.length === 0) {
     e.preventDefault();
     return;

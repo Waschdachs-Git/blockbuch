@@ -13,6 +13,7 @@ const KUERZEL: [abschnitt: string, Kuerzel[]][] = [
       ["⌘⌫ (in der Notizliste)", "Notiz in den Papierkorb"],
       ["Rechtsklick", "Notiz: umbenennen, verschieben, drucken, löschen · Ordner: Unterordner, als PDF, löschen"],
       ["← → ↑ ↓", "Zwischen Ordnern, Notizen und Text wechseln"],
+      ["Tab / ⇧Tab", "Ordner → Notizen → Text (im Text: Liste einrücken, nächste Tabellenzelle; Esc führt zurück)"],
       ["Esc (im Text)", "Zurück zur Notizliste"],
       ["⌥⌘S", "Ordner-Leiste ein-/ausblenden (Text wird breiter)"],
     ],

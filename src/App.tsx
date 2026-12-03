@@ -521,7 +521,9 @@ function App() {
     editorRef.current?.springeZu(ziel, !gleicheNotiz);
   }
 
-  function fokusListe() {
+  /** true, wenn es etwas zum Fokussieren gibt */
+  function fokusListe(): boolean {
+    if (!listeRef.current) return false;
     requestAnimationFrame(() => {
       const ziel =
         listeRef.current?.querySelector<HTMLButtonElement>(".notiz.ist-aktiv") ??
@@ -529,12 +531,86 @@ function App() {
         listeRef.current?.querySelector<HTMLButtonElement>(".neue-notiz");
       ziel?.focus();
     });
+    return true;
   }
 
-  function fokusSidebar() {
-    if (!sidebarOffen) return;
-    sidebarRef.current?.querySelector<HTMLButtonElement>(".sidebar__eintrag.ist-aktiv")?.focus();
+  function fokusSidebar(): boolean {
+    if (!sidebarOffen) return false;
+    const ziel = sidebarRef.current?.querySelector<HTMLButtonElement>(".sidebar__eintrag.ist-aktiv");
+    ziel?.focus();
+    return !!ziel;
   }
+
+  // Tab / ⇧Tab außerhalb des Editors: zwischen den drei Bereichen Ordner → Notizen → Editor wechseln.
+  // Ohne das wandert der Fokus durch alle Knöpfe – in der Mac-App (WebKit) springt er dabei auch aus
+  // dem Fenster heraus, und der Cursor ist weg. Dialoge und der Editor regeln Tab selbst.
+  const bereichsWechsel = useRef<(e: KeyboardEvent) => void>(() => {});
+  bereichsWechsel.current = (e) => {
+    if (e.key !== "Tab" || e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || e.isComposing) return;
+    const a = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // Offener Dialog oder Menü: die regeln Tab selbst. Ist der Fokus dabei herausgefallen (z. B. auf
+    // die Seite), nicht hinter den Dialog springen
+    const modal = document.querySelector('[aria-modal="true"], [role="dialog"], [role="alertdialog"], [role="menu"]');
+    if (modal) {
+      if (!a || !modal.contains(a)) {
+        // Fokus liegt hinter dem Fenster: zurück ins Fenster holen statt ihn zu verlieren
+        e.preventDefault();
+        const ziel = modal.querySelector<HTMLElement>(
+          'input:not(:disabled), textarea:not(:disabled), select:not(:disabled), button:not(:disabled), [tabindex]:not([tabindex="-1"])',
+        );
+        (ziel ?? (modal as HTMLElement)).focus();
+      }
+      return;
+    }
+    // Im Text hat der Editor Tab schon verarbeitet (TabBleibtImEditor). Kommt es trotzdem hier an – kurz nach
+    // einem Akzent (´ + e) oder aus einem Bedienelement im Text (Sprachauswahl im Codeblock) –, bleibt der
+    // Fokus im Text statt aus dem Fenster zu springen
+    const imText = a?.closest(".ProseMirror");
+    if (imText) {
+      e.preventDefault();
+      if (a !== imText && !a?.closest(".ist-vollbild")) editorRef.current?.fokus(true);
+      return;
+    }
+    // Eingabefelder (Ordner anlegen, Notiz umbenennen): Tab schließt sie wie bisher
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+    // Hinweis über der Notiz (Konflikt, schreibgeschützt): Tab geht erst durch seine Knöpfe
+    const hinweisKnoepfe = [...document.querySelectorAll<HTMLButtonElement>(".editor .konflikt button")];
+    const k = a instanceof HTMLButtonElement ? hinweisKnoepfe.indexOf(a) : -1;
+    if (k >= 0 && hinweisKnoepfe[k + (e.shiftKey ? -1 : 1)]) {
+      e.preventDefault();
+      hinweisKnoepfe[k + (e.shiftKey ? -1 : 1)].focus();
+      return;
+    }
+
+    const bereiche: ("ordner" | "liste" | "editor")[] = [];
+    if (sidebarOffen) bereiche.push("ordner");
+    bereiche.push("liste");
+    if (aktiveDatei) bereiche.push("editor");
+    const jetzt =
+      a && sidebarRef.current?.contains(a) ? "ordner" : a && listeRef.current?.contains(a) ? "liste" : a?.closest(".editor") ? "editor" : null;
+    const n = bereiche.length;
+    let i = jetzt ? bereiche.indexOf(jetzt) : e.shiftKey ? 0 : -1;
+    e.preventDefault();
+    // nächsten Bereich nehmen, der den Fokus auch annehmen kann
+    for (let versuch = 0; versuch < n; versuch++) {
+      i = (i + (e.shiftKey ? -1 : 1) + n) % n;
+      const ziel = bereiche[i];
+      if (ziel === "ordner" && fokusSidebar()) return;
+      if (ziel === "liste" && fokusListe()) return;
+      if (ziel === "editor") {
+        if (hinweisKnoepfe.length) {
+          hinweisKnoepfe[e.shiftKey ? hinweisKnoepfe.length - 1 : 0].focus();
+          return;
+        }
+        if (editorRef.current?.fokus(true)) return;
+      }
+    }
+  };
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => bereichsWechsel.current(e);
+    window.addEventListener("keydown", f);
+    return () => window.removeEventListener("keydown", f);
+  }, []);
 
   const toggleSidebar = useCallback(() => setSidebarOffen((offen) => !offen), [setSidebarOffen]);
 

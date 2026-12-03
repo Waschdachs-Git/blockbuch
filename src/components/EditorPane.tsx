@@ -12,8 +12,9 @@ import { SLASH_GESCHLOSSEN, SlashMenu, slashErweiterung, type SlashZustand } fro
 const AUTOSAVE_MS = 500;
 
 export type EditorHandle = {
-  /** Cursor in den Editor setzen (ans Ende des Textes) */
-  fokus: () => void;
+  /** Cursor in den Editor setzen (ans Ende des Textes; `zuletzt`: dorthin, wo er zuletzt stand).
+   *  false, wenn das nicht geht (Notiz schreibgeschützt oder noch nicht geladen) */
+  fokus: (zuletzt?: boolean) => boolean;
   /** Ungespeicherte Änderungen sofort sichern – vor Umbenennen, Löschen und Beenden aufrufen */
   speichernJetzt: () => Promise<void>;
   /** Die offene Notiz wurde auf der Platte geändert (z. B. von Claude) */
@@ -350,9 +351,14 @@ export function EditorPane({ ref, ordner, datei, version, onGespeichert, onZurue
   }
 
   useImperativeHandle(ref, () => ({
-    fokus: () => {
-      if (geoeffnet.current) editor?.commands.focus("end");
-      else fokusNachLaden.current = true;
+    fokus: (zuletzt) => {
+      if (!geoeffnet.current) {
+        fokusNachLaden.current = true;
+        return false;
+      }
+      if (!editor?.isEditable) return false;
+      editor.commands.focus(zuletzt ? null : "end");
+      return true;
     },
     speichernJetzt: () => sichernVorWeggang(),
     externGeaendert,

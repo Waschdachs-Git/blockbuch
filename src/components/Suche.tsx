@@ -50,6 +50,9 @@ export function Suche({ ordnerName, onOeffnen, onSchliessen }: Props) {
     },
     [],
   );
+  // Cursor sicher ins Suchfeld (autoFocus allein reicht nicht immer)
+  const eingabeRef = useRef<HTMLInputElement>(null);
+  useEffect(() => eingabeRef.current?.focus(), []);
 
   // Suchen (leicht verzögert, damit nicht bei jedem Tastendruck gesucht wird)
   useEffect(() => {
@@ -81,7 +84,10 @@ export function Suche({ ordnerName, onOeffnen, onSchliessen }: Props) {
   }, [auswahl]);
 
   function onKeyDown(e: React.KeyboardEvent) {
-    if (e.key === "Escape") {
+    if (e.key === "Tab") {
+      // nur ein Eingabefeld: Tab bleibt drin (sonst springt der Fokus aus dem Fenster)
+      e.preventDefault();
+    } else if (e.key === "Escape") {
       e.preventDefault();
       onSchliessen();
     } else if (e.key === "ArrowDown") {
@@ -100,6 +106,7 @@ export function Suche({ ordnerName, onOeffnen, onSchliessen }: Props) {
     <div className="suche-hintergrund" onMouseDown={onSchliessen}>
       <div className="suche" role="dialog" aria-label="Suchen" onMouseDown={(e) => e.stopPropagation()}>
         <input
+          ref={eingabeRef}
           className="suche__eingabe"
           autoFocus
           placeholder="Suchen … (lf5 = nur Lernfeld 5, #sql = Tag, ❓ = offene Fragen)"

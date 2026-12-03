@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, fehlerText, type Version } from "../api";
+import { fokusFangen } from "./Kontextmenue";
 
 type Props = {
   ordner: string;
@@ -102,6 +103,8 @@ export function Versionen({ ordner, datei, titel, vorWiederherstellen, onFehler,
       e.preventDefault();
       if (frage) wiederherstellen();
       else setFrage(true);
+    } else {
+      fokusFangen(e, dialogRef.current);
     }
   }
 

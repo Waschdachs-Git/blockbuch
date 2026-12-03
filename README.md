@@ -112,6 +112,7 @@ arbeiten. Blockbuch zeigt Änderungen von außen sofort an.
 | Rechtsklick | Notiz: umbenennen, verschieben, drucken, löschen · Ordner: Unterordner, LK eintragen, Karten lernen, als PDF, löschen |
 | ⌘+ / ⌘− / ⌘0 | Ansicht vergrößern / verkleinern / zurücksetzen |
 | ← → ↑ ↓ | Zwischen Ordnern, Notizen und Editor wechseln |
+| Tab / ⇧Tab | Ordner → Notizen → Editor; im Editor rückt Tab Listen ein, springt in Tabellen weiter, Esc führt zurück |
 
 ## Claude
 
